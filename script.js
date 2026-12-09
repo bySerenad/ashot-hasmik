@@ -377,6 +377,7 @@
   const openBtn = document.getElementById('openRsvpBtn');
   const closeBtn = document.getElementById('closeRsvpBtn');
   const form = document.getElementById('rsvpForm');
+  const accessKeyInput = document.getElementById('rsvpAccessKey');
   const guestNameInput = document.getElementById('guestName');
   const guestsCountWrap = document.getElementById('guestsCountWrap');
   const guestsCountInput = document.getElementById('guestsCount');
@@ -384,6 +385,17 @@
   const errorEl = document.getElementById('rsvpError');
   const submitBtn = document.getElementById('rsvpSubmitBtn');
   const savedBadge = document.getElementById('rsvpSavedBadge');
+
+  const DEFAULT_ACCESS_KEY = '1ca4b960-4285-4072-8df0-864034d60721';
+
+  function syncAccessKey() {
+    const selectedSide = form?.querySelector('input[name="guest_side"]:checked');
+    const key = selectedSide?.dataset.accessKey || DEFAULT_ACCESS_KEY;
+    if (accessKeyInput) {
+      accessKeyInput.value = key;
+    }
+    return key;
+  }
 
   function toggleGuestsCountField() {
     const selected = form?.querySelector('input[name="attending"]:checked');
@@ -413,9 +425,14 @@
       if (data && data.guestName) {
         if (guestNameInput) guestNameInput.value = data.guestName;
         if (guestsCountInput && data.guestsCount) guestsCountInput.value = String(data.guestsCount);
+        if (data.guestSide) {
+          const sideRadio = form?.querySelector(`input[name="guest_side"][value="${data.guestSide}"]`);
+          if (sideRadio) sideRadio.checked = true;
+        }
         if (notesInput && data.notes) notesInput.value = data.notes;
         const radio = form?.querySelector(`input[name="attending"][value="${data.attending}"]`);
         if (radio) radio.checked = true;
+        syncAccessKey();
         toggleGuestsCountField();
         renderSavedState(data);
       }
@@ -451,6 +468,10 @@
     radio.addEventListener('change', toggleGuestsCountField);
   });
 
+  form?.querySelectorAll('input[name="guest_side"]').forEach((radio) => {
+    radio.addEventListener('change', syncAccessKey);
+  });
+
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const guestName = guestNameInput?.value.trim() || '';
@@ -479,7 +500,9 @@
 
     if (errorEl) errorEl.hidden = true;
 
+    const activeAccessKey = syncAccessKey();
     const formData = new FormData(form);
+    formData.set('access_key', activeAccessKey);
     if (declined) {
       formData.delete('guests_count');
     } else {
@@ -514,6 +537,9 @@
         attending,
         declined,
         guestsCount,
+        guestSide:
+          form.querySelector('input[name="guest_side"]:checked')?.value ||
+          'Փեսայի կողմից (Աշոտ)',
         notes: notesInput?.value.trim() || '',
         updatedAt: new Date().toISOString()
       };

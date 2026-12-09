@@ -412,7 +412,7 @@
       <p class="modal-subtitle">Խնդրում ենք հաստատեք ձեր ներկայությունը մինչև փետրվարի 20-ը</p>
 
       <form action="https://api.web3forms.com/submit" method="POST" id="rsvpForm" class="rsvp-form" novalidate>
-        <input type="hidden" name="access_key" value="1ca4b960-4285-4072-8df0-864034d60721" />
+        <input type="hidden" name="access_key" id="rsvpAccessKey" value="1ca4b960-4285-4072-8df0-864034d60721" />
         <input type="hidden" name="subject" value="Новый ответ на свадебное приглашение" />
         <input type="hidden" name="from_name" value="Свадебное приглашение" />
         <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
@@ -438,6 +438,29 @@
           Հյուրերի քանակը
           <input type="number" name="guests_count" id="guestsCount" min="1" max="20" value="1" required />
         </label>
+
+        <fieldset class="field-fieldset">
+          <legend class="field-label">Ո՞ւմ կողմից եք հրավիրված</legend>
+          <label class="radio-option">
+            <input
+              type="radio"
+              name="guest_side"
+              value="Փեսայի կողմից (Աշոտ)"
+              data-access-key="1ca4b960-4285-4072-8df0-864034d60721"
+              checked
+            />
+            <span>Փեսայի կողմից (Աշոտ)</span>
+          </label>
+          <label class="radio-option">
+            <input
+              type="radio"
+              name="guest_side"
+              value="Հարսի կողմից (Հասմիկ)"
+              data-access-key="6cc5909f-f8f7-4c8e-9471-a676d9e6e340"
+            />
+            <span>Հարսի կողմից (Հասմիկ)</span>
+          </label>
+        </fieldset>
 
         <label class="field-label">
           Մաղթանքներ
