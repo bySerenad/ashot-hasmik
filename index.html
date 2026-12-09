@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Աշոտ &amp; Հասմիկ — հրավիրատոմս</title>
+  <meta name="description"
+    content="Приглашение на свадьбу Андрея и Валерии — 8 августа. Тайминг дня, пожелания и подтверждение присутствия." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Marck+Script&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="is-locked">
+  <!-- ==================== ENVELOPE INTRO OVERLAY ==================== -->
+  <div class="envelope-intro" id="envelopeIntro">
+    <button
+      type="button"
+      class="envelope-stage"
+      id="openEnvelopeBtn"
+      aria-label="Բացել հրավիրատոմսը և միացնել երաժշտությունը"
+    >
+      <div class="envelope-body">
+        <div class="envelope-back"></div>
+
+        <!-- Cream card peeking out on open -->
+        <div class="envelope-letter" aria-hidden="true">
+          <span class="letter-monogram">Ա &amp; Հ</span>
+        </div>
+
+        <!-- Side & bottom envelope folds -->
+        <div class="envelope-fold envelope-fold-left" aria-hidden="true"></div>
+        <div class="envelope-fold envelope-fold-right" aria-hidden="true"></div>
+        <div class="envelope-fold envelope-fold-bottom" aria-hidden="true"></div>
+
+        <!-- Top hinged flap -->
+        <div class="envelope-flap" aria-hidden="true">
+          <div class="envelope-flap-inner"></div>
+        </div>
+
+        <!-- Golden wax seal with white dove -->
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="wax-seal-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="waxGoldOuter" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#F6DF9A" />
+                <stop offset="38%" stop-color="#D2A248" />
+                <stop offset="76%" stop-color="#A87924" />
+                <stop offset="100%" stop-color="#7C5412" />
+              </radialGradient>
+              <radialGradient id="waxGoldInner" cx="42%" cy="36%" r="64%">
+                <stop offset="0%" stop-color="#B9872D" />
+                <stop offset="65%" stop-color="#D7A94E" />
+                <stop offset="100%" stop-color="#8C6217" />
+              </radialGradient>
+              <filter id="waxShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1E0307" flood-opacity="0.65" />
+              </filter>
+            </defs>
+
+            <!-- Irregular organic wax blob -->
+            <path
+              filter="url(#waxShadow)"
+              fill="url(#waxGoldOuter)"
+              d="M60 8
+                 C71 7, 82 12, 91 18
+                 C101 25, 111 36, 112 49
+                 C113 61, 110 73, 104 84
+                 C98 96, 89 107, 76 110
+                 C64 113, 52 114, 40 109
+                 C27 104, 15 95, 11 81
+                 C7 68, 7 53, 12 40
+                 C17 26, 28 16, 41 11
+                 C47 9, 53 8, 60 8 Z"
+            />
+            <!-- Recessed circular wax impression -->
+            <circle cx="60" cy="60" r="37" fill="url(#waxGoldInner)" stroke="#F3D68A" stroke-opacity="0.45" stroke-width="1.4" />
+            <circle cx="60" cy="60" r="33" fill="none" stroke="#6E4B0D" stroke-opacity="0.35" stroke-width="1.2" />
+
+            <!-- White embossed dove in flight -->
+            <g transform="translate(60, 61) rotate(-14) translate(-60, -60)" fill="#FAF6F0">
+              <!-- Back wing -->
+              <path d="M58 56 C52 38, 60 22, 74 16 C70 30, 68 42, 65 55 Z" opacity="0.92" />
+              <!-- Front sweeping wing -->
+              <path d="M54 58 C42 42, 42 22, 58 14 C56 28, 58 42, 61 56 Z" />
+              <!-- Body, head & beak -->
+              <path d="M35 61 C41 56, 48 54, 56 54 C64 54, 71 57, 75 62 C68 68, 56 71, 46 68 C40 67, 36 65, 35 61 Z" />
+              <circle cx="38" cy="58" r="4.5" />
+              <path d="M34 57 L28 59 L34 60 Z" />
+              <!-- Tail feathers -->
+              <path d="M68 61 L88 66 L83 72 L66 66 Z" />
+              <path d="M67 63 L85 74 L77 77 L62 67 Z" opacity="0.92" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <span class="envelope-hint">Սեղմեք բացելու համար</span>
+    </button>
+  </div>
+
+  <!-- Background audio (place assets/music.mp3 for a custom song; built-in melody plays if absent) -->
+  <audio id="bgMusic" src="./assets/song.mp3" loop preload="auto"></audio>
+
+  <!-- Floating music control (visible after opening) -->
+  <button
+    type="button"
+    class="music-toggle"
+    id="musicToggleBtn"
+    aria-label="Միացնել կամ անջատել երաժշտությունը"
+    hidden
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-label" id="musicLabel">Երաժշտություն</span>
+  </button>
+
+  <!-- Atmospheric grayscale backdrop -->
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <!-- Centered Wedding Invitation Card -->
+  <main class="invitation-wrapper">
+    <article class="invitation-card">
+
+      <!-- ==================== SECTION 1: HERO & PHOTOS ==================== -->
+      <section class="section-cream hero-section">
+        <!-- Decorative burgundy curve behind hero -->
+        <svg class="hero-curve" viewBox="0 0 440 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="draw-on-scroll" d="M 445 78 C 365 55, 290 95, 210 92 C 125 88, 60 155, -10 205" stroke="#781020"
+            stroke-width="1.25" stroke-linecap="round" />
+        </svg>
+
+        <header class="hero-header reveal">
+          <span class="watermark-word watermark-yes" aria-hidden="true">yes</span>
+          <h1 class="couple-names">
+            <span class="name-line name-top">
+              <span class="initial-burgundy">Ա</span><span class="name-rest">շոտ</span>
+              <span class="ampersand">&amp;</span>
+            </span>
+            <span class="name-line name-bottom">
+              <span class="initial-burgundy">Հ</span><span class="name-rest">ասմիկ</span>
+            </span>
+          </h1>
+          <p class="hero-tagline">
+            մենք<br />ամուսնանում ենք!
+          </p>
+        </header>
+
+        <div class="hero-gallery reveal">
+          <figure class="photo-card photo-card-left">
+            <img src="assets/1.jpg" alt="Ashot и Hasmik" loading="eager" />
+          </figure>
+          <figure class="photo-card photo-card-right">
+            <img src="assets/2.jpg" alt="Ashot и Hasmik" loading="eager" />
+          </figure>
+        </div>
+
+        <p class="intro-copy reveal">
+          Այս հրաշալի օրը մենք կցանկանայինք<br />
+          ձեզ հետ կիսել պայծառ պահերն<br />
+          ու անկեղծ ժպիտները։
+        </p>
+      </section>
+
+      <!-- ==================== SECTION 2: CALENDAR & TIMELINE ==================== -->
+      <section class="section-cream schedule-section">
+        <div class="calendar-block reveal">
+          <h2 class="script-heading burgundy-text">մեր փետրվարը</h2>
+
+          <div class="calendar-row" role="list" aria-label="Даты августа">
+            <div class="date-box" role="listitem">25</div>
+            <div class="date-box" role="listitem">26</div>
+            <div class="date-heart-slot" role="listitem" aria-label="8 августа — день свадьбы">
+              <svg class="heart-ghost" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <path
+                  d="M32 55.5C32 55.5 4.5 39.2 4.5 18.8C4.5 9.8 11.4 3 19.8 3C25.2 3 29.9 5.9 32 10.2C34.1 5.9 38.8 3 44.2 3C52.6 3 59.5 9.8 59.5 18.8C59.5 39.2 32 55.5 32 55.5Z"
+                  stroke="rgba(120, 16, 32, 0.28)" stroke-width="1.4" stroke-dasharray="3 3" />
+              </svg>
+              <div class="date-heart" id="scrollHeart">
+                <svg viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    d="M32 55.5C32 55.5 4.5 39.2 4.5 18.8C4.5 9.8 11.4 3 19.8 3C25.2 3 29.9 5.9 32 10.2C34.1 5.9 38.8 3 44.2 3C52.6 3 59.5 9.8 59.5 18.8C59.5 39.2 32 55.5 32 55.5Z"
+                    fill="#781020" />
+                </svg>
+                <span class="heart-day-number">27</span>
+              </div>
+            </div>
+            <div class="date-box" role="listitem">28</div>
+            <div class="date-box" role="listitem">1</div>
+          </div>
+        </div>
+
+        <!-- Continuous winding burgundy SVG line + 4 timeline blocks -->
+        <div class="timeline-stage" id="timelineStage">
+          <svg class="timeline-thread" id="timelineThread" viewBox="0 0 440 820" fill="none"
+            xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+            <path class="draw-on-scroll thread-path" id="timelineThreadPath" d="M 220 -24
+                 L 220 0
+                 C 278 46, 368 110, 355 182
+                 C 344 234, 245 212, 128 228
+                 C 42 240, 22 292, 78 338
+                 C 145 390, 385 385, 385 445
+                 C 385 495, 290 520, 285 570
+                 C 280 615, 130 585, 72 628
+                 C 22 666, 34 732, 118 764
+                 C 198 794, 305 785, 345 820" stroke="#781020" stroke-width="1.25" stroke-linecap="round" />
+          </svg>
+
+          <div class="timeline-item timeline-left item-1 reveal">
+            <div class="timeline-time">10։00</div>
+            <h3 class="timeline-title">Փեսայի տուն</h3>
+            <!-- <p class="timeline-desc">
+              Время пролетит незаметно<br />
+              за игристым и общением<br />
+              с другими гостями.
+            </p> -->
+          </div>
+
+          <div class="timeline-item timeline-right item-2 reveal">
+            <div class="timeline-time">12։30</div>
+            <h3 class="timeline-title">Հարսի տուն</h3>
+            <!-- <p class="timeline-desc">
+              На всякий случай<br />
+              приготовьте носовые<br />
+              платочки для<br />
+              трогательного момента
+            </p> -->
+          </div>
+
+          <div class="timeline-item timeline-left item-3 reveal">
+            <div class="timeline-time">15։00</div>
+            <h3 class="timeline-title">ս․ Հռիփսիմե, Էջմիածին</h3>
+            <!-- <p class="timeline-desc">
+              Вкусные блюда и веселая<br />
+              программа от нашего<br />
+              крутого ведущего
+            </p> -->
+          </div>
+
+          <div class="timeline-item timeline-right item-4 reveal">
+            <div class="timeline-time">17։30</div>
+            <h3 class="timeline-title">Հրաշք այգի ռեստորան</h3>
+            <!-- <p class="timeline-desc">
+              Տոնական ընթրիք,<br />
+              ջերմ մթնոլորտ և<br />
+              անմոռանալի երեկո
+            </p> -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: FULL-BLEED PHOTO & BURGUNDY NOTE ==================== -->
+      <section class="fullbleed-photo-section">
+        <img src="assets/3.jpg" alt="Ashot и Hasmik" loading="lazy" />
+      </section>
+
+      <!-- Для фона-картинки добавьте data-bg="assets/..." или style="--burgundy-bg: url('assets/...')" -->
+      <section class="section-burgundy invite-message-section wave-bg">
+        <p class="burgundy-copy reveal">
+          Դուք հենց այնպես չեք ստացել<br />
+          այս հրավերը։ Մեր համար ամենակարևոր<br />
+          օրը ուզում ենք անցկացնել
+          ձեր հետ միասին։
+        </p>
+
+        <p class="burgundy-script reveal">
+          սպասում ենք ձեզ<br />անհամբեր
+        </p>
+
+        <div class="wave-heart-divider reveal" aria-hidden="true">
+          <svg class="wave-line-svg" viewBox="0 0 440 44" fill="none" xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none">
+            <path d="M 0 22 Q 55 11, 110 22 T 220 22 T 330 22 T 440 22" stroke="rgba(250, 244, 238, 0.85)"
+              stroke-width="1.15" />
+          </svg>
+          <span class="center-white-heart">
+            <svg viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20 34.5C20 34.5 2.5 24.1 2.5 11.6C2.5 6 6.8 1.8 12.2 1.8C15.6 1.8 18.6 3.6 20 6.3C21.4 3.6 24.4 1.8 27.8 1.8C33.2 1.8 37.5 6 37.5 11.6C37.5 24.1 20 34.5 20 34.5Z"
+                fill="#FAF4EE" />
+            </svg>
+          </span>
+        </div>
+
+        <p class="signature-text reveal">
+          Սիրով,<br />
+          ԱՇՈՏ և ՀԱՍՄԻԿ
+        </p>
+      </section>
+
+      <!-- Волнистые маски для section-burgundy -->
+      <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+        <defs>
+          <clipPath id="bg-wave" clipPathUnits="objectBoundingBox">
+            <path
+              d="M 0,0.055 C 0.22,0.105 0.44,0.005 0.68,0.055 C 0.84,0.09 0.94,0.035 1,0.055 L 1,0.945 C 0.82,0.905 0.62,0.995 0.36,0.945 C 0.18,0.91 0.08,0.965 0,0.945 Z" />
+          </clipPath>
+          <clipPath id="bg-wave-top" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0.055 C 0.22,0.105 0.44,0.005 0.68,0.055 C 0.84,0.09 0.94,0.035 1,0.055 L 1,1 L 0,1 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- ==================== SECTION 4: QUOTE, RIBBON PHOTO & COUNTDOWN ==================== -->
+      <section class="section-cream countdown-section">
+        <div class="curved-quote-wrap reveal">
+          <svg viewBox="0 0 440 94" class="curved-quote-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="quoteTextPath" d="M 36 74 Q 220 12 404 74" />
+            </defs>
+            <text class="curved-quote-text">
+              <textPath href="#quoteTextPath" startOffset="50%" text-anchor="middle">
+                Սերը ոչ թե աչքերով է տեսնում, այլ սրտով։
+              </textPath>
+            </text>
+            <path d="M -4 84 Q 220 20 444 84" stroke="#781020" stroke-width="1.15" fill="none" />
+          </svg>
+        </div>
+
+        <div class="ribbon-photo-wrap reveal">
+          <div class="ribbon-bookmark" aria-hidden="true"></div>
+          <figure class="evening-photo-frame">
+            <img src="assets/4.jpg" alt="Ashot и Hasmik" loading="lazy" />
+          </figure>
+        </div>
+
+        <div class="countdown-block reveal">
+          <span class="watermark-word watermark-da" aria-hidden="true">ԱՅՈ</span>
+          <h2 class="countdown-heading">մենք կասենք</h2>
+          <p class="countdown-sub">через...</p>
+
+          <div class="countdown-grid" id="countdown" aria-live="polite">
+            <div class="cd-unit">
+              <span class="cd-value" id="cd-days">152</span>
+              <span class="cd-label">օր</span>
+            </div>
+            <span class="cd-colon" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <span class="cd-value" id="cd-hours">5</span>
+              <span class="cd-label">ժամ</span>
+            </div>
+            <span class="cd-colon" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <span class="cd-value" id="cd-minutes">18</span>
+              <span class="cd-label">րոպե</span>
+            </div>
+            <span class="cd-colon" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <span class="cd-value" id="cd-seconds">18</span>
+              <span class="cd-label">վայրկյան</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: WISHES & RSVP ==================== -->
+      <section class="section-burgundy wishes-section wave-top">
+        <div class="wishes-inner reveal">
+          <h2 class="wishes-heading">Մաղթանքներ</h2>
+          <p class="wishes-copy">
+            Մենք իսկապես գնահատում ենք ձեր ուշադրությունն ու հոգատարությունը և ուրախ կլինենք ցանկացած նվերի համար։
+            Եվ կապ չունի, թե ինչպիսի ծրար կնտրեք այն դնելու համար :)
+          </p>
+        </div>
+
+        <div class="details-rsvp-block reveal">
+          <div class="details-divider"></div>
+          <div class="venue-meta">
+            <p class="venue-line">27 փետրվար &bull; հյուրերի ժամանում 10։00</p>
+            <p class="venue-sub">Ուրախ կլինենք տեսնել ձեզ մեր տոնակատարությանը։</p>
+          </div>
+          <button type="button" class="rsvp-trigger" id="openRsvpBtn">
+            Հաստատել մասնակցությունը
+          </button>
+          <p class="rsvp-saved-badge" id="rsvpSavedBadge" hidden></p>
+        </div>
+
+        <footer class="card-footer">
+          <span>ԱՇՈՏ &amp; ՀԱՍՄԻԿ</span>
+        </footer>
+
+        <div class="brand-credit reveal">
+          <p class="brand-order-text">Նման հրավիրատոմսերի պատվերների համար սեղմեք լոգոյի վրա</p>
+          <!-- Замените href="#serenad" на ссылку на ваш Instagram, WhatsApp, Telegram или сайт -->
+          <a
+            href="https://www.instagram.com/by_serenad/"
+            class="brand-logo-link"
+            id="serenadLogoLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SERENAD — պատվերների համար"
+          >
+            <img src="assets/Круглый логотип SERENAD в золоте.png" alt="SERENAD" class="brand-logo-img" loading="lazy" />
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- ==================== RSVP MODAL ==================== -->
+  <div class="modal-overlay" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeRsvpBtn" aria-label="Закрыть окно">&times;</button>
+      <h3 class="modal-title" id="rsvpModalTitle">Հյուրի անկետա</h3>
+      <p class="modal-subtitle">Խնդրում ենք հաստատեք ձեր ներկայությունը մինչև փետրվարի 20-ը</p>
+
+      <form action="https://api.web3forms.com/submit" method="POST" id="rsvpForm" class="rsvp-form" novalidate>
+        <input type="hidden" name="access_key" value="5d8f5134-7454-4419-8e7c-3c9954522343" />
+        <input type="hidden" name="subject" value="Новый ответ на свадебное приглашение" />
+        <input type="hidden" name="from_name" value="Свадебное приглашение" />
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+        <label class="field-label">
+          Ձեր անունը և ազգանունը
+          <input type="text" name="name" id="guestName" placeholder="Օրինակ, Պողոս Պետրոսյան" required />
+        </label>
+
+        <fieldset class="field-fieldset">
+          <legend class="field-label">Կկարողանա՞ք մասնակցել</legend>
+          <label class="radio-option">
+            <input type="radio" name="attending" value="Հաճույքով կգամ" checked />
+            <span>Հաճույքով կգամ!</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="attending" value="Ցավոք չեմ կարող մասնակցել" data-decline="true" />
+            <span>Ցավոք չեմ կարող մասնակցել</span>
+          </label>
+        </fieldset>
+
+        <label class="field-label" id="guestsCountWrap">
+          Հյուրերի քանակը
+          <input type="number" name="guests_count" id="guestsCount" min="1" max="20" value="1" required />
+        </label>
+
+        <label class="field-label">
+          Մաղթանքներ
+          <textarea name="message" id="guestNotes" rows="2" placeholder=""></textarea>
+        </label>
+
+        <p class="form-error" id="rsvpError" hidden>Լրացրեք ձեր անունը</p>
+
+        <button type="submit" class="rsvp-submit-btn" id="rsvpSubmitBtn">Ուղարկել պատասխանը</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
