@@ -108,33 +108,34 @@ body.is-locked {
 
 .envelope-letter {
   position: absolute;
-  left: 7%;
-  right: 7%;
+  left: 11%;
+  right: 11%;
   bottom: 8%;
-  height: 78%;
+  height: 74%;
   border-radius: 4px;
   background: linear-gradient(180deg, #fbf6ef 0%, #efe4d6 100%);
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 22px;
+  padding-top: 18px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   z-index: 2;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
 }
 
 .letter-monogram {
-  font-family: 'Marck Script', cursive;
-  font-size: 28px;
+  font-family: 'Sylfaen', 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
   color: var(--burgundy-accent);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .envelope-fold {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  transform: translateZ(3px);
 }
 
 .envelope-fold-left {
@@ -164,7 +165,7 @@ body.is-locked {
   inset: 0;
   z-index: 5;
   transform-origin: top center;
-  transform: rotateX(0deg);
+  transform: translateZ(4px) rotateX(0deg);
   transition: transform 0.75s cubic-bezier(0.32, 0.04, 0.2, 1) 0.12s;
   filter: drop-shadow(0 8px 12px rgba(15, 0, 4, 0.45));
 }
@@ -184,7 +185,7 @@ body.is-locked {
   width: 78px;
   height: 78px;
   z-index: 6;
-  transform: translate(-50%, -50%) scale(1);
+  transform: translate3d(-50%, -50%, 6px) scale(1);
   transition: transform 0.38s ease, opacity 0.35s ease;
   animation: sealPulse 2.8s ease-in-out infinite;
 }
@@ -197,10 +198,10 @@ body.is-locked {
 
 @keyframes sealPulse {
   0%, 100% {
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate3d(-50%, -50%, 6px) scale(1);
   }
   50% {
-    transform: translate(-50%, -50%) scale(1.045);
+    transform: translate3d(-50%, -50%, 6px) scale(1.045);
   }
 }
 
@@ -216,7 +217,7 @@ body.is-locked {
 .envelope-intro.is-opening .wax-seal {
   animation: none;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.75);
+  transform: translate3d(-50%, -50%, 6px) scale(0.75);
 }
 
 .envelope-intro.is-opening .envelope-hint {
@@ -224,12 +225,12 @@ body.is-locked {
 }
 
 .envelope-intro.is-opening .envelope-flap {
-  transform: rotateX(175deg);
+  transform: translateZ(-2px) rotateX(175deg);
   z-index: 1;
 }
 
 .envelope-intro.is-opening .envelope-letter {
-  transform: translateY(-34%);
+  transform: translate3d(0, -24%, 0);
 }
 
 /* ==================== FLOATING MUSIC TOGGLE ==================== */
