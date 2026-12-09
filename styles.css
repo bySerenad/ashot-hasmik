@@ -347,7 +347,7 @@ body.is-locked {
   --burgundy-bg: none;
   --burgundy-bg-opacity: 0.38;
   --burgundy-bg-position: center center; */
-  background-image: url("../Screenshot_1.png");
+  background-image: url("./assets/Screenshot_1.png");
   background-size: cover;
   clip-path: url(#bg-wave);
   -webkit-clip-path: url(#bg-wave);
